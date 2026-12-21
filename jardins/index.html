@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://demonstrativo.bossconnect.com.br/jardins/">
 <meta property="og:title" content="Apresentação da marca Avenidas Mais Ativas Jardins">
 <meta property="og:description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
-<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211502">
-<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211502">
+<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211809">
+<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211809">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -462,14 +462,93 @@ h2{font-size:88px;margin-top:24px}
 @media (orientation:portrait){
   .bio-pg .leg{flex-direction:column;flex-wrap:nowrap;gap:8px}
 }
+/* v6c: na bio, os destaques voltam ao tamanho normal (todos cabem) e o texto da bio fica maior */
+.bio-pg .hls{font-size:.78em}
+.bio-pg .bio-txt{font-size:1.22em}
+/* v7: perfil e bio numa página só ("Perfil do Instagram", 1 a 5) */
+.perfil .nm b{white-space:nowrap}
+.perfil .bio-txt{padding:.9em 2em 0;font-size:1.05em}
+.perfil .bts{padding-top:1.2em}
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .perfil .bio-txt,.perfil .bio-link{border-radius:.6em;transition:box-shadow .4s var(--curva),background .4s var(--curva)}
+  .perfil .bio-txt.acende,.perfil .bio-link.acende,.perfil .bio-txt:hover{background:color-mix(in srgb,var(--d) 7%,#fff);box-shadow:0 0 0 .35em #fff,0 0 0 .8em color-mix(in srgb,var(--d) 35%,transparent)}
+}
+@media (orientation:portrait){
+  .perfil .leg{display:grid;grid-template-columns:auto auto;gap:6px 18px;justify-content:start}
+}
+/* v8 (21/12/2026): legenda do perfil em ordem numérica com espaço igual; fio inclinado até o elemento */
+@media (orientation:landscape){
+  .perfil .leg li:after{content:none}
+  .perfil svg.fios{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none;z-index:3}
+  .perfil svg.fios path{fill:none;stroke:var(--d);stroke-width:2.5;opacity:.85}
+  .perfil svg.fios circle{fill:var(--d);stroke:#fff;stroke-width:3.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+  .js .perfil svg.fios{opacity:0;transition:opacity .8s var(--curva) 1.6s}
+  .js .perfil.on svg.fios{opacity:1}
+  .perfil .bio-txt{font-size:1.45em;padding:.7em 1.6em 0}
+}
+/* v8: página Pesquisa de mercado (21/12/2026) */
+.pq-rot{display:block;font:600 15px/1 FX;letter-spacing:.24em;text-transform:uppercase;color:var(--d)}
+.pq-frase{font:700 46px/1.06 FT;letter-spacing:-.02em;color:#fff;margin-top:20px}
+.pq-nums{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin-top:36px}
+.pq-nums div{border-top:1px solid var(--linha);padding-top:16px}
+.pq-nums b{display:block;font:700 54px/1 FT;color:var(--d);letter-spacing:-.02em}
+.pq-nums span{display:block;font:500 18px/1.3 FX;color:var(--suave);margin-top:8px}
+.pq-dir{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;align-content:start}
+.pq-b h3{font:600 14px/1 FX;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);padding-bottom:14px;border-bottom:1px solid var(--linha);margin-bottom:16px}
+.pq-largo{grid-column:1/-1}
+.pq-cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0}
+.pq-cards li{background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:16px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.pq-cards li:before{content:"";width:28px;height:4px;border-radius:2px;background:var(--d);margin-bottom:6px}
+.pq-cards b{font:600 20px/1.2 FX;color:#fff}
+.pq-cards span{font:400 16px/1.4 FX;color:var(--suave)}
+.pq-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.pq-tags li{border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font:500 16px/1.2 FX;color:#fff;background:rgba(255,255,255,.04)}
+.pq-fonte{display:block;margin-top:22px;font:400 14px/1.3 FX;color:var(--suave);opacity:.8}
+@media (orientation:landscape){
+  .pesquisa .pq{position:absolute;left:128px;right:128px;top:280px;display:grid;grid-template-columns:.85fr 1.15fr;gap:96px}
+}
+@media (orientation:portrait){
+  .pesquisa .pq{display:flex;flex-direction:column;gap:28px;margin-top:22px}
+  .pq-frase{font-size:clamp(24px,7vw,34px);margin-top:12px}
+  .pq-rot{font-size:11px}
+  .pq-nums{gap:16px 18px;margin-top:24px}
+  .pq-nums b{font-size:clamp(32px,10vw,44px)}
+  .pq-nums span{font-size:13px}
+  .pq-dir{grid-template-columns:1fr;gap:24px}
+  .pq-b h3{font-size:11px;padding-bottom:10px;margin-bottom:12px}
+  .pq-cards{grid-template-columns:1fr;gap:10px}
+  .pq-cards li{padding:14px 16px;gap:4px;border-radius:12px}
+  .pq-cards b{font-size:16px}
+  .pq-cards span{font-size:13px}
+  .pq-tags{gap:7px}
+  .pq-tags li{font-size:13px;padding:7px 12px}
+  .pq-fonte{display:block;font-size:11px;margin-top:18px}
+}
+
+/* v8b: bloco com imagem aprovada (ex.: post "Quem apoia") e letras maiores nos cartões */
+.pq-alto{grid-row:span 2}
+.pq-img{display:block;height:400px;width:auto;max-width:100%;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.35);outline:1px solid rgba(255,255,255,.18);outline-offset:-1px}
+.pq-cards span{font-size:18px;color:rgba(255,255,255,.85)}
+.pq-fonte{font-size:16px}
+@media (orientation:portrait){
+  .pq-img{height:auto;width:100%}
+  .pesquisa .pq{margin-bottom:36px}
+  .pq-cards span{font-size:13px}
+  .pq-fonte{font-size:11px}
+}
+.pq-dir:has(.pq-alto){grid-template-rows:auto auto 1fr}
+.pq-alto{grid-column:2;grid-row:2 / span 2}
+@media (orientation:portrait){.pq-alto{grid-column:auto;grid-row:auto}}
+.pq-frase{text-wrap:balance}
+.pq-alto .pq-img{margin:0 auto}
 </style>
 </head>
 <body>
 <div class="intro" role="dialog" aria-label="O Jardins ganhou uma nova cara." data-chave="intro-jardins"><div class="in-centro"><img class="in-logo" src="a/02.png" alt="Avenidas Mais Ativas Jardins"><span class="in-linha"></span><p class="in-frase"><span class="ip"><span style="--w:0">O</span></span> <span class="ip"><span style="--w:1">Jardins</span></span> <span class="ip"><span style="--w:2">ganhou</span></span> <span class="ip"><span style="--w:3">uma</span></span> <span class="ip"><span style="--w:4">nova</span></span> <span class="ip"><span style="--w:5">cara.</span></span> </p></div><button class="in-pular" type="button">Pular</button></div>
 <div class="barra"><i></i></div>
-<nav class="nav" aria-label="Páginas"><button data-ir="0" aria-label="Ir para a página 1"></button><button data-ir="1" aria-label="Ir para a página 2"></button><button data-ir="2" aria-label="Ir para a página 3"></button><button data-ir="3" aria-label="Ir para a página 4"></button><button data-ir="4" aria-label="Ir para a página 5"></button><button data-ir="5" aria-label="Ir para a página 6"></button></nav>
+<nav class="nav" aria-label="Páginas"><button data-ir="0" aria-label="Ir para a página 1"></button><button data-ir="1" aria-label="Ir para a página 2"></button><button data-ir="2" aria-label="Ir para a página 3"></button><button data-ir="3" aria-label="Ir para a página 4"></button><button data-ir="4" aria-label="Ir para a página 5"></button><button data-ir="5" aria-label="Ir para a página 6"></button><button data-ir="6" aria-label="Ir para a página 7"></button></nav>
 <main class="deck">
-<section class="sl capa escura" id="p1" aria-label="Página 1 de 6"><div class="palco">
+<section class="sl capa escura" id="p1" aria-label="Página 1 de 7"><div class="palco">
   <div class="capa-txt">
     <span class="tag" data-a="sobe">Apresentação da marca</span>
     <h1><span class="lin"><span data-a="linha" style="--i:1">Identidade</span></span><span class="lin"><span data-a="linha" style="--i:2">visual</span></span></h1>
@@ -481,7 +560,7 @@ h2{font-size:88px;margin-top:24px}
   <img class="ass" data-a="sobe" style="--i:7" src="a/01.png" alt="Boss Connect">
   <button class="dica" data-ir="1" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button>
 </div></section>
-<section class="sl marca" id="p2" aria-label="Página 2 de 6"><div class="palco">
+<section class="sl marca" id="p2" aria-label="Página 2 de 7"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">02</span><span class="tag">Marca</span></header><h2 data-a="sobe" style="--i:1">Logo, cores e letras</h2>
   <div class="m-grid">
     <figure class="lg grande" data-a="sobe" style="--i:2"><img src="a/03.png" alt="Avenidas Mais Ativas Jardins"><figcaption>Principal</figcaption></figure>
@@ -495,19 +574,20 @@ h2{font-size:88px;margin-top:24px}
     </div>
   </div>
 </div><button class="desce" data-ir="2" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
-<section class="sl perfil" id="p3" aria-label="Página 3 de 6"><div class="palco">
+<section class="sl perfil" id="p3" aria-label="Página 3 de 7"><div class="palco">
   <div class="painel"></div>
   <div class="p-txt">
-    <header class="cab" data-a="sobe"><span class="num">03</span><span class="tag">Perfil</span></header><h2 data-a="sobe" style="--i:1">Como fica no Instagram</h2>
-    <ol class="leg"><li data-n="1" data-a="sobe" style="--i:3"><i>1</i><span>Foto do perfil</span></li><li data-n="2" data-a="sobe" style="--i:4"><i>2</i><span>Destaques</span></li><li data-n="3" data-a="sobe" style="--i:5"><i>3</i><span>Feed</span></li></ol>
+    <header class="cab" data-a="sobe"><span class="num">03</span><span class="tag">Perfil</span></header><h2 data-a="sobe" style="--i:1">Perfil do Instagram</h2>
+    <ol class="leg"><li data-n="1" data-a="sobe" style="--i:3"><i>1</i><span>Nome e foto de perfil</span></li><li data-n="2" data-a="sobe" style="--i:4"><i>2</i><span>Destaques</span></li><li data-n="3" data-a="sobe" style="--i:5"><i>3</i><span>Bio</span></li><li data-n="4" data-a="sobe" style="--i:6"><i>4</i><span>Feed</span></li></ol>
   </div>
   <div class="cel-box" data-a="celular" style="--i:2">
     <div class="cel">
-      <i class="mk m1" data-a="pinga" style="--i:6">1</i><i class="mk m2" data-a="pinga" style="--i:7">2</i><i class="mk m3" data-a="pinga" style="--i:8">3</i>
+      <i class="mk m1" data-alvo=".hd" data-a="pinga" style="--i:5">1</i><i class="mk m2" data-alvo=".hls" data-a="pinga" style="--i:6">2</i><i class="mk m3" data-alvo=".bio-txt .bl" data-a="pinga" style="--i:7">3</i><i class="mk m4" data-alvo=".grade img" data-a="pinga" style="--i:8">4</i>
       <div class="tela">
         <div class="ilha"></div>
         <div class="topo"><b>maisativasjardins</b></div>
-        <div class="hd"><div class="av"><img src="a/03.png" alt=""></div><div class="nm"><b>Avenidas Mais Ativas Jardins</b></div></div>
+        <div class="hd"><div class="av"><img src="a/03.png" alt=""></div><div class="nm nm-pf"><b>Mais Ativas Jardins</b></div></div>
+        <div class="bio-txt"><span class="bl" data-a="digita" style="--i:7">Avenidas que promovem saúde e bem-estar 🌿</span><span class="bl" data-a="digita" style="--i:10">Jardins · Aparecida de Goiânia</span><span class="bl" data-a="digita" style="--i:13">Início em jan/2027</span><span class="bl" data-a="digita" style="--i:16">👇 Participe: chame no direct</span></div>
         <div class="bts"><span class="seg">Seguir</span><span>Mensagem</span></div>
         <div class="hls"><div class="hl"><img src="a/08.webp" alt=""><span>Quem somos</span></div><div class="hl"><img src="a/09.webp" alt=""><span>Estrutura</span></div><div class="hl"><img src="a/10.webp" alt=""><span>Localização</span></div><div class="hl"><img src="a/11.webp" alt=""><span>Apoiadores</span></div><div class="hl"><img src="a/12.webp" alt=""><span>Contato</span></div></div>
         <div class="abas"><span class="on"></span><span></span><span></span></div>
@@ -516,18 +596,23 @@ h2{font-size:88px;margin-top:24px}
     </div>
   </div>
 </div><button class="desce" data-ir="3" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
-<section class="sl dests escura" id="p4" aria-label="Página 4 de 6"><div class="palco">
+<section class="sl dests escura" id="p4" aria-label="Página 4 de 7"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">04</span><span class="tag">Destaques</span></header><h2 data-a="sobe" style="--i:1">Capas e ícones</h2>
   <div class="dcs rola"><div class="dc" data-a="sobe" style="--i:2"><img class="capa9" src="a/22.webp" alt=""><span class="lig"></span><img class="ico" src="a/08.webp" alt=""><b>Quem somos</b></div><div class="dc" data-a="sobe" style="--i:3"><img class="capa9" src="a/23.webp" alt=""><span class="lig"></span><img class="ico" src="a/09.webp" alt=""><b>Estrutura</b></div><div class="dc" data-a="sobe" style="--i:4"><img class="capa9" src="a/24.webp" alt=""><span class="lig"></span><img class="ico" src="a/10.webp" alt=""><b>Localização</b></div><div class="dc" data-a="sobe" style="--i:5"><img class="capa9" src="a/25.webp" alt=""><span class="lig"></span><img class="ico" src="a/11.webp" alt=""><b>Apoiadores</b></div><div class="dc" data-a="sobe" style="--i:6"><img class="capa9" src="a/26.webp" alt=""><span class="lig"></span><img class="ico" src="a/12.webp" alt=""><b>Contato</b></div></div><span class="arraste">Arraste para o lado</span>
 </div><button class="desce" data-ir="4" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
-<section class="sl feed" id="p5" aria-label="Página 5 de 6"><div class="palco">
+<section class="sl feed" id="p5" aria-label="Página 5 de 7"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">05</span><span class="tag">Feed</span></header><h2 data-a="sobe" style="--i:1">Posts e carrossel</h2>
   <div class="fila"><span class="rot" data-a="sobe" style="--i:2">Posts</span><div class="posts rola"><img data-a="sobe" style="--i:2" src="a/27.webp" alt=""><img data-a="sobe" style="--i:3" src="a/28.webp" alt=""><img data-a="sobe" style="--i:4" src="a/29.webp" alt=""><img data-a="sobe" style="--i:5" src="a/30.webp" alt=""><img data-a="sobe" style="--i:6" src="a/31.webp" alt=""></div><span class="arraste">Arraste para o lado</span></div>
   <div class="fila"><span class="rot" data-a="sobe" style="--i:6">Carrossel<em>5 telas</em></span><div class="car-box" data-a="desliza" style="--i:7"><div class="car rola"><img src="a/32.webp" alt=""><img src="a/33.webp" alt=""><img src="a/34.webp" alt=""><img src="a/35.webp" alt=""><img src="a/36.webp" alt=""></div><div class="pontos"><i></i><i></i><i></i><i></i><i></i></div></div></div>
 </div><button class="desce" data-ir="5" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
-<section class="sl stories escura" id="p6" aria-label="Página 6 de 6"><div class="palco">
+<section class="sl stories escura" id="p6" aria-label="Página 6 de 7"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">06</span><span class="tag">Stories</span></header><h2 data-a="sobe" style="--i:1">Stories</h2>
   <div class="sts rola"><img data-a="sobe" style="--i:2" src="a/37.webp" alt=""><img data-a="sobe" style="--i:3" src="a/38.webp" alt=""><img data-a="sobe" style="--i:4" src="a/39.webp" alt=""><img data-a="sobe" style="--i:5" src="a/40.webp" alt=""><img data-a="sobe" style="--i:6" src="a/41.webp" alt=""></div><span class="arraste">Arraste para o lado</span>
+  
+</div><button class="desce" data-ir="6" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
+<section class="sl pesquisa escura" id="p7" aria-label="Página 7 de 7"><div class="palco">
+  <header class="cab" data-a="sobe"><span class="num">07</span><span class="tag">Pesquisa</span></header><h2 data-a="sobe" style="--i:1">Pesquisa de mercado</h2>
+  <div class="pq"><div class="pq-esq"><span class="pq-rot" data-a="sobe" style="--i:2">O projeto</span><p class="pq-frase" data-a="sobe" style="--i:3">Transformar as avenidas dos condomínios de Jardins em avenidas que promovem saúde e bem-estar.</p><div class="pq-nums"><div data-a="sobe" style="--i:4"><b>5</b><span>condomínios no circuito</span></div><div data-a="sobe" style="--i:5"><b>Jan 2027</b><span>início previsto</span></div><div data-a="sobe" style="--i:6"><b>3</b><span>patrocinadores</span></div><div data-a="sobe" style="--i:7"><b>4</b><span>apoiadores</span></div></div><span class="pq-fonte">Fonte: briefing do projeto (10 e 12/12/2026)</span></div><div class="pq-dir"><div class="pq-b pq-largo" data-a="sobe" style="--i:6"><h3>Onde acontece</h3><ul class="pq-tags"><li>Aparecida de Goiânia</li><li>Jardins Marselha</li><li>Jardins Lyon</li><li>Jardins Cannes</li><li>Aldeia do Parque</li><li>Parque América</li></ul></div><div class="pq-b" data-a="sobe" style="--i:7"><h3>Patrocínio</h3><ul class="pq-tags"><li>Constância</li><li>Sandbox</li><li>Rocha</li></ul></div><div class="pq-b" data-a="sobe" style="--i:8"><h3>Apoio</h3><ul class="pq-tags"><li>Prefeitura de Aparecida</li><li>Vereadora Camila Rosa</li><li>Climap</li><li>Boss Connect</li></ul></div><div class="pq-b pq-alto" data-a="sobe" style="--i:9"><h3>Parceiros</h3><img class="pq-img" src="a/42.webp" alt=""></div></div></div>
   <div class="fecho" data-a="sobe" style="--i:8"><span>Dúvidas ou ajustes? Fale com a gente no grupo.</span><img src="a/01.png" alt="Boss Connect"></div>
 </div></section>
 </main>
@@ -543,25 +628,46 @@ h2{font-size:88px;margin-top:24px}
     var k = Math.min(innerWidth / 1920, innerHeight / 1080);
     doc.style.setProperty('--k', k.toFixed(4));
   }
-  // legenda do perfil: cada item na altura do seu número no celular (só no palco deitado)
+  // legenda do perfil (computador): itens em ordem numérica, espaço igual, e um fio que
+  // sai do fim do texto e vai inclinado até o elemento dentro da tela do celular
   function alinhar() {
     var deitado = matchMedia('(orientation:landscape)').matches;
-    [].forEach.call(document.querySelectorAll('.leg li[data-n]'), function (li) {
-      var pal = li.closest('.palco'), mk = pal.querySelector('.mk.m' + li.getAttribute('data-n'));
-      if (!deitado || !mk) { li.style.top = ''; li.style.width = ''; return; }
-      var x = 0, y = 0, e = mk;
-      while (e && e !== pal) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
-      li.style.top = (y + mk.offsetHeight / 2 - 20) + 'px';
-      li.style.width = (x + mk.offsetWidth * 1.6 - 128 - 2) + 'px';
+    [].forEach.call(document.querySelectorAll('.palco'), function (pal) {
+      var lis = pal.querySelectorAll('.leg li[data-n]'), svg = pal.querySelector('svg.fios');
+      if (!lis.length) return;
+      if (!deitado) { [].forEach.call(lis, function (li) { li.style.top = ''; }); if (svg) svg.innerHTML = ''; return; }
+      function pos(e) { var x = 0, y = 0; while (e && e !== pal) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }
+      var alvos = [].map.call(lis, function (li) {
+        var mk = pal.querySelector('.mk.m' + li.getAttribute('data-n'));
+        if (!mk) return null;
+        var p = pos(mk), y = p[1] + mk.offsetHeight / 2;
+        // feed: o ponto vai na faixa calma entre os destaques e os posts, não em cima da arte
+        if (/grade/.test(mk.getAttribute('data-alvo') || '')) { var ab = pal.querySelector('.abas'); if (ab) y = pos(ab)[1] + ab.offsetHeight / 2; }
+        return [p[0] + mk.offsetWidth * 1.6 + 15, y];
+      });
+      var ys = alvos.filter(Boolean).map(function (a) { return a[1]; });
+      var xs = alvos.filter(Boolean).map(function (a) { return a[0]; }), coluna = Math.min.apply(0, xs) - 110;
+      var passo = 92, meio = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
+      var y0 = Math.max(330, meio - passo * (lis.length - 1) / 2);
+      if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'fios'); pal.appendChild(svg); }
+      var fios = '';
+      [].forEach.call(lis, function (li, k) {
+        var y = y0 + k * passo; li.style.top = (y - 20) + 'px';
+        var a = alvos[k]; if (!a) return;
+        var sp = li.querySelector('span'), xi = pos(sp)[0] + sp.offsetWidth + 22, joelho = coluna;
+        fios += '<path data-n="' + li.getAttribute('data-n') + '" d="M' + xi + ' ' + y + 'H' + Math.max(xi + 10, joelho) + 'L' + a[0] + ' ' + a[1] + '"/>' +
+          '<circle data-n="' + li.getAttribute('data-n') + '" cx="' + a[0] + '" cy="' + a[1] + '" r="6"/>';
+      });
+      svg.innerHTML = fios;
     });
   }
   // números do celular desenhado: cada um na altura do que aponta (foto, destaques, feed)
   function marcadores() {
     [].forEach.call(document.querySelectorAll('.cel'), function (cel) {
-      var alvo = { m1: cel.querySelector('.av'), m2: cel.querySelector('.hls img'), m3: cel.querySelector('.grade img') };
-      Object.keys(alvo).forEach(function (k) {
-        var mk = cel.querySelector('.mk.' + k), a = alvo[k];
-        if (mk && mk.getAttribute('data-alvo')) a = cel.querySelector(mk.getAttribute('data-alvo'));
+      var padrao = { m1: '.av', m2: '.hls img', m3: '.grade img' };
+      [].forEach.call(cel.querySelectorAll('.mk'), function (mk) {
+        var k = [].filter.call(mk.classList, function (c) { return /^m\d$/.test(c); })[0];
+        var a = cel.querySelector(mk.getAttribute('data-alvo') || padrao[k] || '.av');
         if (!mk || !a) return;
         var y = 0, e = a;
         while (e && e !== cel) { y += e.offsetTop; e = e.offsetParent; }
@@ -636,7 +742,9 @@ h2{font-size:88px;margin-top:24px}
     var cel = li.closest('.palco') && li.closest('.palco').querySelector('.cel');
     if (!cel) return;
     var mkn = cel.querySelector('.mk.m' + li.getAttribute('data-n'));
-    var alvo = cel.querySelector((mkn && mkn.getAttribute('data-alvo')) || { '1': '.av', '2': '.hls', '3': '.grade' }[li.getAttribute('data-n')]);
+    var sel = (mkn && mkn.getAttribute('data-alvo')) || { '1': '.av', '2': '.hls', '3': '.grade' }[li.getAttribute('data-n')];
+    sel = { '.hd': '.av', '.hls img': '.hls', '.grade img': '.grade', '.bio-txt .bl': '.bio-txt' }[sel] || sel;
+    var alvo = cel.querySelector(sel);
     if (!alvo) return;
     li.addEventListener('mouseenter', function () { alvo.classList.add('acende'); });
     li.addEventListener('mouseleave', function () { alvo.classList.remove('acende'); });
