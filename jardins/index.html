@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://demonstrativo.bossconnect.com.br/jardins/">
 <meta property="og:title" content="Apresentação da marca Avenidas Mais Ativas Jardins">
 <meta property="og:description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
-<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211816">
-<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211816">
+<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211838">
+<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211838">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -542,6 +542,19 @@ h2{font-size:88px;margin-top:24px}
 .pq-frase{text-wrap:balance}
 .pq-alto .pq-img{margin:0 auto}
 @media (orientation:landscape){.perfil svg.fios path.ponte{stroke-width:9;opacity:1}}
+/* v9 (21/12/2026, pedido do Gabriel): destaque (highlight) também na Pesquisa de mercado.
+   Regra: toda página ou informação nova ganha este destaque (mouse no computador, toque no celular). */
+.pq-cards li,.pq-tags li,.pq-nums div,.pq-img{transition:scale .45s var(--curva),translate .45s var(--curva),box-shadow .45s var(--curva),background .45s var(--curva),filter .45s var(--curva);position:relative}
+.pq-realce{scale:1.06;translate:0 -6px;z-index:8;background:color-mix(in srgb,var(--d) 14%,rgba(255,255,255,.06));
+  box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 7px color-mix(in srgb,var(--d) 45%,transparent),0 18px 40px rgba(0,0,0,.35)}
+.pq-nums div.pq-realce{border-radius:14px;background:color-mix(in srgb,var(--d) 10%,transparent)}
+.pq-img.pq-realce{scale:1.04;filter:brightness(1.05)}
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .pq-cards li:hover,.pq-tags li:hover,.pq-nums div:hover,.pq-img:hover{scale:1.06;translate:0 -6px;z-index:8;background:color-mix(in srgb,var(--d) 14%,rgba(255,255,255,.06));
+    box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 7px color-mix(in srgb,var(--d) 45%,transparent),0 18px 40px rgba(0,0,0,.35)}
+  .pq-nums div:hover{border-radius:14px;background:color-mix(in srgb,var(--d) 10%,transparent)}
+  .pq-img:hover{scale:1.04;filter:brightness(1.05)}
+}
 </style>
 </head>
 <body>
@@ -579,11 +592,11 @@ h2{font-size:88px;margin-top:24px}
   <div class="painel"></div>
   <div class="p-txt">
     <header class="cab" data-a="sobe"><span class="num">03</span><span class="tag">Perfil</span></header><h2 data-a="sobe" style="--i:1">Perfil do Instagram</h2>
-    <ol class="leg"><li data-n="1" data-a="sobe" style="--i:3"><i>1</i><span>Nome e foto de perfil</span></li><li data-n="2" data-a="sobe" style="--i:4"><i>2</i><span>Destaques</span></li><li data-n="3" data-a="sobe" style="--i:5"><i>3</i><span>Bio</span></li><li data-n="4" data-a="sobe" style="--i:6"><i>4</i><span>Feed</span></li></ol>
+    <ol class="leg"><li data-n="1" data-a="sobe" style="--i:3"><i>1</i><span>Nome e foto de perfil</span></li><li data-n="2" data-a="sobe" style="--i:4"><i>2</i><span>Bio</span></li><li data-n="3" data-a="sobe" style="--i:5"><i>3</i><span>Destaques</span></li><li data-n="4" data-a="sobe" style="--i:6"><i>4</i><span>Feed</span></li></ol>
   </div>
   <div class="cel-box" data-a="celular" style="--i:2">
     <div class="cel">
-      <i class="mk m1" data-alvo=".hd" data-a="pinga" style="--i:5">1</i><i class="mk m2" data-alvo=".hls" data-a="pinga" style="--i:6">2</i><i class="mk m3" data-alvo=".bio-txt .bl" data-a="pinga" style="--i:7">3</i><i class="mk m4" data-alvo=".grade img" data-a="pinga" style="--i:8">4</i>
+      <i class="mk m1" data-alvo=".hd" data-a="pinga" style="--i:5">1</i><i class="mk m2" data-alvo=".bio-txt .bl" data-a="pinga" style="--i:6">2</i><i class="mk m3" data-alvo=".hls" data-a="pinga" style="--i:7">3</i><i class="mk m4" data-alvo=".grade img" data-a="pinga" style="--i:8">4</i>
       <div class="tela">
         <div class="ilha"></div>
         <div class="topo"><b>maisativasjardins</b></div>
@@ -657,8 +670,9 @@ h2{font-size:88px;margin-top:24px}
         var y = y0 + k * passo; li.style.top = (y - 20) + 'px';
         var a = alvos[k]; if (!a) return;
         var sp = li.querySelector('span'), xi = pos(sp)[0] + sp.offsetWidth + 22, joelho = coluna;
-        var d = 'M' + xi + ' ' + y + 'H' + Math.max(xi + 10, joelho) + 'L' + a[0] + ' ' + a[1];
-        segs.push([Math.max(xi + 10, joelho), y, a[0], a[1]]);
+        // linha reta, sem dobra: do fim do texto direto até o ponto
+        var d = 'M' + xi + ' ' + y + 'L' + a[0] + ' ' + a[1];
+        segs.push([xi, y, a[0], a[1]]);
         fios += '<path data-n="' + li.getAttribute('data-n') + '" d="' + d + '"/>' +
           '<circle data-n="' + li.getAttribute('data-n') + '" cx="' + a[0] + '" cy="' + a[1] + '" r="6"/>';
       });
@@ -807,6 +821,17 @@ h2{font-size:88px;margin-top:24px}
   }
   if (car) car.addEventListener('scroll', pontos, { passive: true });
   pontos();
+})();
+
+// v9: destaque por toque na Pesquisa de mercado (celular): o item tocado acende por um instante
+(function () {
+  var sel = '.pq-cards li,.pq-tags li,.pq-nums div,.pq-img';
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(sel);
+    if (!el || matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    el.classList.add('pq-realce');
+    clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('pq-realce'); }, 1400);
+  });
 })();
 </script>
 </body>
