@@ -351,6 +351,17 @@ h2{font-size:88px;margin-top:24px}
   .capa .colagem{margin-bottom:28px}
   .cel{box-shadow:0 6px 14px rgba(0,0,0,.16),0 20px 40px rgba(0,0,0,.14)}
 }
+
+/* v5c: carrossel em duas camadas (o carrossel sobe; a tela com o mouse sobe mais e acende) */
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .feed .car{overflow:visible}
+  .feed .car img{position:relative;transition:scale .5s var(--curva),translate .5s var(--curva),box-shadow .5s var(--curva),filter .5s var(--curva),border-radius .3s}
+  .feed .car img:first-child{border-radius:12px 0 0 12px}
+  .feed .car img:last-child{border-radius:0 12px 12px 0}
+  .js .sl .car:hover{scale:1.03;translate:0 -10px}
+  .js .feed .car img:hover{scale:1.08;translate:0 -14px;z-index:9;border-radius:12px;filter:brightness(1.06) saturate(1.05);
+    box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 7px color-mix(in srgb,var(--d) 35%,transparent),0 8px 16px rgba(0,0,0,.14),0 36px 72px rgba(0,0,0,.3)}
+}
 </style>
 </head>
 <body>
