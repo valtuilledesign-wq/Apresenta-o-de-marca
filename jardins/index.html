@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://demonstrativo.bossconnect.com.br/jardins/">
 <meta property="og:title" content="Apresentação da marca Avenidas Mais Ativas Jardins">
 <meta property="og:description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
-<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211419">
-<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211419">
+<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211502">
+<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/jardins/capa-whatsapp.jpg?v=202612211502">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -435,6 +435,33 @@ h2{font-size:88px;margin-top:24px}
 @media (orientation:landscape){.m-lado .lg.escuro img{max-height:96%;max-width:74%}}
 @media (orientation:portrait){.lg.escuro img{max-height:78%;max-width:80%} .sl:has(.desce) .palco{padding-bottom:76px}}
 .hls:has(.hl:nth-child(6)) .hl span{font-size:.82em}
+/* v6: página da bio (topo do perfil ampliado; linhas "digitadas" uma a uma) */
+.bio-pg .tela{font-size:1.28em;padding-top:4.6em;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
+.bio-pg .hd{gap:1.6em}
+.bio-pg .nm b{font-size:1.45em}
+.bio-pg .nm .cat{display:block;font:500 1.05em/1.3 FX;color:#737373;margin-top:.3em}
+.bio-txt{padding:1.1em 2em .2em;font:500 1.12em/1.42 FX;color:#111}
+.bio-txt .bl{display:block}
+.bio-link{display:flex;align-items:center;gap:.4em;margin-top:.35em;color:#00376b}
+.bio-link svg{flex:none;width:1.05em;height:1.05em}
+.bio-link b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bio-pg .bts{padding-top:1.4em}
+.js [data-a="digita"]{opacity:1;clip-path:inset(0 100% 0 0)}
+.js .on [data-a="digita"]{clip-path:inset(0 -2% 0 0);transition:clip-path 1s steps(24,end);transition-delay:calc(var(--i,0) * 110ms + 200ms)}
+.js .sl.sai [data-a="digita"]{clip-path:inset(0 100% 0 0);opacity:1;transform:none;transition:clip-path .45s ease}
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .bio-pg .nm-pf,.bio-pg .bio-txt,.bio-pg .bio-link{border-radius:.6em;transition:box-shadow .4s var(--curva),background .4s var(--curva)}
+  .bio-pg .nm-pf.acende,.bio-pg .bio-txt.acende,.bio-pg .bio-link.acende,.bio-pg .bio-txt:hover,.bio-pg .nm-pf:hover{background:color-mix(in srgb,var(--d) 7%,#fff);box-shadow:0 0 0 .35em #fff,0 0 0 .8em color-mix(in srgb,var(--d) 35%,transparent)}
+}
+/* v6b: nome numa linha só; legenda com frase curta (computador) e em coluna (celular) */
+.bio-pg .nm b{white-space:nowrap;font-size:1.3em}
+.bio-pg .leg li small{display:none}
+@media (orientation:landscape){
+  .bio-pg .leg li small{display:block;position:static;font:400 22px FX;color:#8a8a8a;white-space:nowrap;margin-left:-8px}
+}
+@media (orientation:portrait){
+  .bio-pg .leg{flex-direction:column;flex-wrap:nowrap;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -534,6 +561,7 @@ h2{font-size:88px;margin-top:24px}
       var alvo = { m1: cel.querySelector('.av'), m2: cel.querySelector('.hls img'), m3: cel.querySelector('.grade img') };
       Object.keys(alvo).forEach(function (k) {
         var mk = cel.querySelector('.mk.' + k), a = alvo[k];
+        if (mk && mk.getAttribute('data-alvo')) a = cel.querySelector(mk.getAttribute('data-alvo'));
         if (!mk || !a) return;
         var y = 0, e = a;
         while (e && e !== cel) { y += e.offsetTop; e = e.offsetParent; }
@@ -607,7 +635,8 @@ h2{font-size:88px;margin-top:24px}
   [].forEach.call(document.querySelectorAll('.leg li[data-n]'), function (li) {
     var cel = li.closest('.palco') && li.closest('.palco').querySelector('.cel');
     if (!cel) return;
-    var alvo = cel.querySelector({ '1': '.av', '2': '.hls', '3': '.grade' }[li.getAttribute('data-n')]);
+    var mkn = cel.querySelector('.mk.m' + li.getAttribute('data-n'));
+    var alvo = cel.querySelector((mkn && mkn.getAttribute('data-alvo')) || { '1': '.av', '2': '.hls', '3': '.grade' }[li.getAttribute('data-n')]);
     if (!alvo) return;
     li.addEventListener('mouseenter', function () { alvo.classList.add('acende'); });
     li.addEventListener('mouseleave', function () { alvo.classList.remove('acende'); });
@@ -622,7 +651,7 @@ h2{font-size:88px;margin-top:24px}
   }
   [].forEach.call(document.querySelectorAll('.perfil .grade img'), function (im) {
     im.addEventListener('mouseenter', function () {
-      if (!podeFlutuar.matches) return;
+      if (!podeFlutuar.matches || Date.now() - rolando < 300) return;
       recolhe();
       var r = im.getBoundingClientRect(), f = im.cloneNode();
       f.className = 'flutua'; f.alt = '';
@@ -632,7 +661,16 @@ h2{font-size:88px;margin-top:24px}
     });
     im.addEventListener('mouseleave', recolhe);
   });
-  deck.addEventListener('scroll', recolhe, { passive: true });
+  // rolou a página (roda do mouse, barra, teclado): a cópia some na hora, sem ficar presa ao mouse
+  var rolando = 0;
+  function some() {
+    rolando = Date.now();
+    if (!flut) return;
+    var f = flut; flut = null; f.remove();
+  }
+  document.addEventListener('scroll', some, { passive: true, capture: true });
+  addEventListener('wheel', some, { passive: true });
+  addEventListener('keydown', function (e) { if (/^(Arrow|Page|Home|End| )/.test(e.key)) some(); });
 
   // bolinhas do carrossel acompanham a rolagem lateral (celular)
   var car = document.querySelector('.car'), pts = [].slice.call(document.querySelectorAll('.pontos i'));
