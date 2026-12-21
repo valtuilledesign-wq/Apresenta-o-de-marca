@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://demonstrativo.bossconnect.com.br/betel/">
 <meta property="og:title" content="Apresentação da marca Depósito Betel">
 <meta property="og:description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
-<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/betel/capa-whatsapp.jpg?v=202612211809">
-<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/betel/capa-whatsapp.jpg?v=202612211809">
+<meta property="og:image" content="https://demonstrativo.bossconnect.com.br/betel/capa-whatsapp.jpg?v=202612211816">
+<meta property="og:image:secure_url" content="https://demonstrativo.bossconnect.com.br/betel/capa-whatsapp.jpg?v=202612211816">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -541,6 +541,7 @@ h2{font-size:88px;margin-top:24px}
 @media (orientation:portrait){.pq-alto{grid-column:auto;grid-row:auto}}
 .pq-frase{text-wrap:balance}
 .pq-alto .pq-img{margin:0 auto}
+@media (orientation:landscape){.perfil svg.fios path.ponte{stroke-width:9;opacity:1}}
 </style>
 </head>
 <body>
@@ -650,14 +651,30 @@ h2{font-size:88px;margin-top:24px}
       var passo = 92, meio = (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2;
       var y0 = Math.max(330, meio - passo * (lis.length - 1) / 2);
       if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'fios'); pal.appendChild(svg); }
-      var fios = '';
+      var segs = [], fios = '', sec = pal.closest('.sl'), m = (getComputedStyle(sec).backgroundColor.match(/\d+(\.\d+)?/g) || [255, 255, 255]).map(Number);
+      var halo = 'rgb(' + m.slice(0, 3).map(function (v) { return Math.round(v * .965); }).join(',') + ')';
       [].forEach.call(lis, function (li, k) {
         var y = y0 + k * passo; li.style.top = (y - 20) + 'px';
         var a = alvos[k]; if (!a) return;
         var sp = li.querySelector('span'), xi = pos(sp)[0] + sp.offsetWidth + 22, joelho = coluna;
-        fios += '<path data-n="' + li.getAttribute('data-n') + '" d="M' + xi + ' ' + y + 'H' + Math.max(xi + 10, joelho) + 'L' + a[0] + ' ' + a[1] + '"/>' +
+        var d = 'M' + xi + ' ' + y + 'H' + Math.max(xi + 10, joelho) + 'L' + a[0] + ' ' + a[1];
+        segs.push([Math.max(xi + 10, joelho), y, a[0], a[1]]);
+        fios += '<path data-n="' + li.getAttribute('data-n') + '" d="' + d + '"/>' +
           '<circle data-n="' + li.getAttribute('data-n') + '" cx="' + a[0] + '" cy="' + a[1] + '" r="6"/>';
       });
+      // "ponte": onde dois fios se cruzam, um corte curto da cor do fundo no fio de baixo
+      var pontes = '';
+      segs.forEach(function (p, i) { segs.forEach(function (q, j) {
+        if (j <= i) return;
+        var r1 = p[2] - p[0], s1 = p[3] - p[1], r2 = q[2] - q[0], s2 = q[3] - q[1], den = r1 * s2 - s1 * r2;
+        if (!den) return;
+        var t = ((q[0] - p[0]) * s2 - (q[1] - p[1]) * r2) / den, u = ((q[0] - p[0]) * s1 - (q[1] - p[1]) * r1) / den;
+        if (t <= 0 || t >= 1 || u <= 0 || u >= 1) return;
+        var cx = p[0] + t * r1, cy = p[1] + t * s1, L = Math.sqrt(r2 * r2 + s2 * s2), dx = r2 / L * 9, dy = s2 / L * 9;
+        pontes += '<path class="ponte" d="M' + (cx - dx) + ' ' + (cy - dy) + 'L' + (cx + dx) + ' ' + (cy + dy) + '" style="stroke:' + halo + '"/>' +
+          '<path d="M' + (cx - dx) + ' ' + (cy - dy) + 'L' + (cx + dx) + ' ' + (cy + dy) + '"/>';
+      }); });
+      fios += pontes;
       svg.innerHTML = fios;
     });
   }
