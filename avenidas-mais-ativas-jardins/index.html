@@ -89,7 +89,7 @@ h2{font-size:88px;margin-top:24px}
   .cl{position:absolute;object-fit:cover;border-radius:var(--r);box-shadow:var(--sombra-escura)}
   .cl-b{width:384px;aspect-ratio:9/16;right:0;top:40px;z-index:1;outline:1px solid rgba(255,255,255,.18);outline-offset:-1px;--rot:3deg}
   .cl-a{width:360px;aspect-ratio:4/5;left:0;top:120px;z-index:2;--rot:-5deg}
-  .cl-c{width:340px;aspect-ratio:4/5;left:280px;top:470px;z-index:3;--rot:6deg}
+  .cl-c{width:340px;aspect-ratio:4/5;left:232px;top:470px;z-index:3;--rot:6deg}
   /* marca */
   .m-grid,.m-baixo{display:grid;grid-template-columns:1.62fr 1fr;column-gap:32px}
   .m-grid{margin-top:48px;grid-template-rows:400px}
@@ -104,22 +104,25 @@ h2{font-size:88px;margin-top:24px}
   /* perfil */
   .painel{position:absolute;right:-1200px;top:-600px;bottom:-600px;width:2020px;background:rgba(0,0,0,.035)}
   .perfil .sl-fundo{display:none}
-  .p-txt{width:560px}
-  .leg{margin-top:96px;width:560px}
-  .leg li{padding:32px 0;font-size:28px}
-  .cel-box{position:absolute;right:224px;top:64px}
-  .cel{width:440px}
+  .p-txt{width:auto}
+  .p-txt h2{white-space:nowrap}
+  .p-txt .cab{width:560px}
+  .leg{position:absolute;left:128px;top:0;margin:0}
+  .perfil .leg li,.perfil .leg li:last-child{position:absolute;left:0;height:40px;padding:0;border:0;white-space:nowrap;font-size:28px}
+  .perfil .leg li:after{content:"";flex:1;height:1px;background:var(--d);opacity:.45;margin-left:8px}
+  .cel-box{position:absolute;right:224px;top:144px}
+  .cel{--cw:396px}
   /* destaques */
   .dcs{display:flex;justify-content:space-between;margin-top:64px}
-  .dc{width:248px}
+  .dc{width:224px}
   /* feed */
   .fila{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;margin-top:48px}
   .feed .pontos{display:none}
   .fila+.fila{margin-top:40px}
   .rot{width:160px}
-  .posts{display:flex;gap:26px;height:296px}
+  .posts{display:flex;gap:24px;height:296px}
   .posts img{height:100%}
-  .car{height:320px;width:max-content}
+  .car{height:320px;width:max-content;gap:0}
   .car img{height:100%}
   /* stories */
   .sts{display:flex;gap:32px;justify-content:space-between;margin-top:56px}
@@ -313,7 +316,7 @@ h2{font-size:88px;margin-top:24px}
   <div class="painel"></div>
   <div class="p-txt">
     <header class="cab" data-a="sobe"><span class="num">03</span><span class="tag">Perfil</span></header><h2 data-a="sobe" style="--i:1">Como fica no Instagram</h2>
-    <ol class="leg"><li data-a="sobe" style="--i:3"><i>1</i><span>Foto do perfil</span></li><li data-a="sobe" style="--i:4"><i>2</i><span>Destaques</span></li><li data-a="sobe" style="--i:5"><i>3</i><span>Feed</span></li></ol>
+    <ol class="leg"><li data-n="1" data-a="sobe" style="--i:3"><i>1</i><span>Foto do perfil</span></li><li data-n="2" data-a="sobe" style="--i:4"><i>2</i><span>Destaques</span></li><li data-n="3" data-a="sobe" style="--i:5"><i>3</i><span>Feed</span></li></ol>
   </div>
   <div class="cel-box" data-a="celular" style="--i:2">
     <div class="cel">
@@ -358,7 +361,21 @@ h2{font-size:88px;margin-top:24px}
     var k = Math.min(innerWidth / 1920, innerHeight / 1080);
     doc.style.setProperty('--k', k.toFixed(4));
   }
-  escala(); addEventListener('resize', escala);
+  // legenda do perfil: cada item na altura do seu número no celular (só no palco deitado)
+  function alinhar() {
+    var deitado = matchMedia('(orientation:landscape)').matches;
+    [].forEach.call(document.querySelectorAll('.leg li[data-n]'), function (li) {
+      var pal = li.closest('.palco'), mk = pal.querySelector('.mk.m' + li.getAttribute('data-n'));
+      if (!deitado || !mk) { li.style.top = ''; li.style.width = ''; return; }
+      var x = 0, y = 0, e = mk;
+      while (e && e !== pal) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+      li.style.top = (y + mk.offsetHeight / 2 - 20) + 'px';
+      li.style.width = (x - 128 - 16) + 'px';
+    });
+  }
+  function ajusta() { escala(); alinhar(); }
+  ajusta(); addEventListener('resize', ajusta);
+  if (document.fonts) document.fonts.ready.then(alinhar);
 
   var atual = 0;
   function marca(i) {
