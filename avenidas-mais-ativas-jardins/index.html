@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#004D24">
 <meta name="robots" content="noindex">
-<title>Identidade visual · Avenidas Mais Ativas Jardins</title>
-<meta name="description" content="Apresentação da identidade visual de Avenidas Mais Ativas Jardins.">
+<title>Apresentação da marca Avenidas Mais Ativas Jardins</title>
+<meta name="description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valtuilledesign-wq.github.io/Apresenta-o-de-marca/avenidas-mais-ativas-jardins/">
-<meta property="og:title" content="Identidade visual · Avenidas Mais Ativas Jardins">
-<meta property="og:description" content="Apresentação da identidade visual de Avenidas Mais Ativas Jardins.">
+<meta property="og:title" content="Apresentação da marca Avenidas Mais Ativas Jardins">
+<meta property="og:description" content="Logo, cores, fontes e redes sociais da sua nova identidade visual.">
 <meta property="og:image" content="https://valtuilledesign-wq.github.io/Apresenta-o-de-marca/avenidas-mais-ativas-jardins/capa-whatsapp.jpg">
 <meta property="og:image:secure_url" content="https://valtuilledesign-wq.github.io/Apresenta-o-de-marca/avenidas-mais-ativas-jardins/capa-whatsapp.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -71,7 +71,7 @@ h2{font-size:88px;margin-top:24px}
 /* troca de página: a que sai recua, a que entra se aproxima */
 .js .palco{transition:transform 1s var(--curva),opacity .8s var(--curva)}
 .js .sl:not(.on) .palco{opacity:.25}
-@media (prefers-reduced-motion:reduce){.js [data-a]{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.deck{scroll-behavior:auto}.dica i{animation:none}}
+@media (prefers-reduced-motion:reduce){.dica i{animation:none}}
 
 /* ============== COMPUTADOR E CELULAR DEITADO: palco 1920x1080 escalado ============== */
 @media (orientation:landscape){
@@ -382,7 +382,6 @@ h2{font-size:88px;margin-top:24px}
 @keyframes in-some{to{opacity:1}}
 @keyframes in-sai{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
 @keyframes in-centro-sai{to{transform:translateY(-6vh);opacity:0}}
-@media (prefers-reduced-motion:reduce){.com-intro .intro{display:none}}
 
 /* seta para baixo no lugar de "Deslize" (sem texto) */
 .capa .dica,.capa .dica:is(*){width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;gap:0;flex-direction:column;transform:none;transition:background .3s,border-color .3s}
@@ -404,6 +403,22 @@ h2{font-size:88px;margin-top:24px}
   .perfil .leg li{cursor:default;transition:color .3s}
   .perfil .leg li:hover{color:var(--d)}
 }
+
+/* seta para baixo nas páginas do celular (menos a última) */
+.desce{display:none}
+@media (orientation:portrait){
+  .desce{display:flex;position:absolute;right:20px;bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;color:var(--e);border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:6}
+  .escura .desce{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(0,0,0,.15)}
+  .desce svg{width:22px;height:22px;animation:seta 2s var(--curva) infinite}
+}
+@media (prefers-reduced-motion:reduce){.desce svg{animation:none}}
+
+/* post do feed sai do celular sem cortar (cópia flutuante por cima de tudo) */
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .perfil .grade img:hover{scale:1;box-shadow:none;border-radius:0;filter:brightness(.92)}
+}
+.flutua{position:fixed;z-index:30;pointer-events:none;object-fit:cover;transform-origin:center;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-radius .3s}
+.flutua.vem{transform:translateY(-6%) scale(1.45);border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 6px color-mix(in srgb,var(--d) 40%,transparent),0 10px 20px rgba(0,0,0,.18),0 28px 56px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -436,7 +451,7 @@ h2{font-size:88px;margin-top:24px}
       <div class="tp" data-a="sobe" style="--i:10"><span class="aa ftxt">Aa</span><div><b>Montserrat</b><span>Textos</span></div></div>
     </div>
   </div>
-</div></section>
+</div><button class="desce" data-ir="2" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
 <section class="sl perfil" id="p3" aria-label="Página 3 de 6"><div class="palco">
   <div class="painel"></div>
   <div class="p-txt">
@@ -457,16 +472,16 @@ h2{font-size:88px;margin-top:24px}
       </div>
     </div>
   </div>
-</div></section>
+</div><button class="desce" data-ir="3" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
 <section class="sl dests escura" id="p4" aria-label="Página 4 de 6"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">04</span><span class="tag">Destaques</span></header><h2 data-a="sobe" style="--i:1">Capas e ícones</h2>
   <div class="dcs rola"><div class="dc" data-a="sobe" style="--i:2"><img class="capa9" src="a/22.webp" alt=""><span class="lig"></span><img class="ico" src="a/08.webp" alt=""><b>Quem somos</b></div><div class="dc" data-a="sobe" style="--i:3"><img class="capa9" src="a/23.webp" alt=""><span class="lig"></span><img class="ico" src="a/09.webp" alt=""><b>Estrutura</b></div><div class="dc" data-a="sobe" style="--i:4"><img class="capa9" src="a/24.webp" alt=""><span class="lig"></span><img class="ico" src="a/10.webp" alt=""><b>Localização</b></div><div class="dc" data-a="sobe" style="--i:5"><img class="capa9" src="a/25.webp" alt=""><span class="lig"></span><img class="ico" src="a/11.webp" alt=""><b>Apoiadores</b></div><div class="dc" data-a="sobe" style="--i:6"><img class="capa9" src="a/26.webp" alt=""><span class="lig"></span><img class="ico" src="a/12.webp" alt=""><b>Contato</b></div></div><span class="arraste">Arraste para o lado</span>
-</div></section>
+</div><button class="desce" data-ir="4" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
 <section class="sl feed" id="p5" aria-label="Página 5 de 6"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">05</span><span class="tag">Feed</span></header><h2 data-a="sobe" style="--i:1">Posts e carrossel</h2>
   <div class="fila"><span class="rot" data-a="sobe" style="--i:2">Posts</span><div class="posts rola"><img data-a="sobe" style="--i:2" src="a/27.webp" alt=""><img data-a="sobe" style="--i:3" src="a/28.webp" alt=""><img data-a="sobe" style="--i:4" src="a/29.webp" alt=""><img data-a="sobe" style="--i:5" src="a/30.webp" alt=""><img data-a="sobe" style="--i:6" src="a/31.webp" alt=""></div><span class="arraste">Arraste para o lado</span></div>
   <div class="fila"><span class="rot" data-a="sobe" style="--i:6">Carrossel<em>5 telas</em></span><div class="car-box" data-a="desliza" style="--i:7"><div class="car rola"><img src="a/32.webp" alt=""><img src="a/33.webp" alt=""><img src="a/34.webp" alt=""><img src="a/35.webp" alt=""><img src="a/36.webp" alt=""></div><div class="pontos"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-</div></section>
+</div><button class="desce" data-ir="5" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></button></section>
 <section class="sl stories escura" id="p6" aria-label="Página 6 de 6"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">06</span><span class="tag">Stories</span></header><h2 data-a="sobe" style="--i:1">Stories</h2>
   <div class="sts rola"><img data-a="sobe" style="--i:2" src="a/37.webp" alt=""><img data-a="sobe" style="--i:3" src="a/38.webp" alt=""><img data-a="sobe" style="--i:4" src="a/39.webp" alt=""><img data-a="sobe" style="--i:5" src="a/40.webp" alt=""><img data-a="sobe" style="--i:6" src="a/41.webp" alt=""></div><span class="arraste">Arraste para o lado</span>
@@ -534,7 +549,6 @@ h2{font-size:88px;margin-top:24px}
   var intro = document.querySelector('.intro'), chave = intro && intro.getAttribute('data-chave');
   var mostra = false;
   try { mostra = !!intro && (/[?&]intro/.test(location.search) || !localStorage.getItem(chave)); } catch (e) { mostra = !!intro; }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) mostra = false;
   function ligaCapa() { sls[0].classList.add('on'); marca(0); }
   if (mostra) {
     doc.classList.add('com-intro');
@@ -574,6 +588,27 @@ h2{font-size:88px;margin-top:24px}
     li.addEventListener('mouseenter', function () { alvo.classList.add('acende'); });
     li.addEventListener('mouseleave', function () { alvo.classList.remove('acende'); });
   });
+
+  // post do feed no celular desenhado: uma cópia sai do aparelho, sem corte
+  var flut = null, podeFlutuar = matchMedia('(hover:hover) and (pointer:fine) and (orientation:landscape)');
+  function recolhe() {
+    if (!flut) return;
+    var f = flut; flut = null; f.classList.remove('vem');
+    setTimeout(function () { f.remove(); }, 450);
+  }
+  [].forEach.call(document.querySelectorAll('.perfil .grade img'), function (im) {
+    im.addEventListener('mouseenter', function () {
+      if (!podeFlutuar.matches) return;
+      recolhe();
+      var r = im.getBoundingClientRect(), f = im.cloneNode();
+      f.className = 'flutua'; f.alt = '';
+      f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px'; f.style.height = r.height + 'px';
+      document.body.appendChild(f); flut = f;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.classList.add('vem'); }); });
+    });
+    im.addEventListener('mouseleave', recolhe);
+  });
+  deck.addEventListener('scroll', recolhe, { passive: true });
 
   // bolinhas do carrossel acompanham a rolagem lateral (celular)
   var car = document.querySelector('.car'), pts = [].slice.call(document.querySelectorAll('.pontos i'));
