@@ -281,6 +281,76 @@ h2{font-size:88px;margin-top:24px}
   .fecho{margin-top:auto;padding-top:20px;font-size:16px}
   .fecho img{height:32px}
 }
+
+/* ============== v5: celular desenhado sem barras cinzas ============== */
+.hd{gap:1.8em}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font:700 1.5em/1.2 FX}
+.nm span{display:block;font:500 1.1em/1.35 FX;color:#555;margin-top:.4em}
+.bts span{display:flex;align-items:center;justify-content:center;font:600 1.15em FX;color:#111}
+.bts .seg{background:#0095f6;color:#fff}
+.tela:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(rgba(255,255,255,0),#fff 90%);pointer-events:none}
+.mk{top:0}
+
+/* ============== v5: computador ============== */
+@media (orientation:landscape){
+  /* sem números repetidos ao lado do celular: a linha da legenda vai até o aparelho */
+  .mk{visibility:hidden}
+  .perfil .leg li:after{height:9px;opacity:.7;background:radial-gradient(circle at calc(100% - 4.5px) 50%,var(--d) 4px,transparent 4.5px),linear-gradient(var(--d),var(--d)) left center/calc(100% - 6px) 1px no-repeat}
+  /* letras pequenas maiores */
+  .tag,.num{font-size:16px}
+  .data{font-size:20px}
+  .dica{font-size:15px}
+  .rot,.rot em{font-size:16px}
+  .lg figcaption{font-size:15px}
+  .dc b{font-size:17px}
+  .fx span{font-size:16px}
+  .fecho{font-size:28px}
+  .ass{position:absolute;right:128px;bottom:96px;height:64px;opacity:.9;z-index:4}
+}
+.capa .ass{display:block}
+@media (orientation:portrait){ .capa .ass{display:none} .feed .fila+.fila{margin-top:28px} .pontos{display:none} .capa .dica{flex-direction:row;gap:10px;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 22px)} .capa .dica i{width:28px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0));transform-origin:left;animation-name:dica-h2} }
+@keyframes dica-h2{0%{transform:scaleX(0)}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* rolagem livre no computador (sem encaixar página por página) */
+@media (hover:hover) and (pointer:fine){
+  .deck{scroll-snap-type:none}
+  .sl{scroll-snap-stop:normal}
+}
+
+/* mouse em cima: a imagem cresce e "sai da página" */
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .js .on [data-a]{--dl:calc(var(--i,0) * 90ms + 120ms)}
+  .js .sl .cl,.js .sl .lg,.js .sl .fx,.js .sl .tp,.js .sl .cel,.js .sl .capa9,.js .sl .ico,.js .sl .posts img,.js .sl .car,.js .sl .sts img{
+    transition:opacity .9s var(--curva) var(--dl,0s),transform 1.1s var(--curva) var(--dl,0s),clip-path 1.1s var(--curva) var(--dl,0s),
+      scale .5s var(--curva),translate .5s var(--curva),box-shadow .5s var(--curva),filter .5s var(--curva)}
+  .js .sl .lg,.js .sl .fx,.js .sl .tp,.js .sl .posts img,.js .sl .car,.js .sl .sts img,.js .sl .capa9{position:relative}
+  .js .sl .cl:hover,.js .sl .lg:hover,.js .sl .fx:hover,.js .sl .tp:hover,.js .sl .capa9:hover,.js .sl .posts img:hover,.js .sl .car:hover,.js .sl .sts img:hover{
+    scale:1.06;translate:0 -12px;z-index:8;filter:brightness(1.05) saturate(1.04);
+    box-shadow:0 0 0 1px rgba(255,255,255,.55),0 4px 8px rgba(0,0,0,.10),0 28px 56px rgba(0,0,0,.22),0 56px 112px rgba(0,0,0,.18)}
+  .faixa{overflow:visible}
+  .faixa .fx:first-child{border-radius:var(--r) 0 0 var(--r)}
+  .faixa .fx:last-child{border-radius:0 var(--r) var(--r) 0}
+  .js .sl .fx:hover{border-radius:12px;scale:1.1;translate:0 0}
+  .js .sl .cel:hover{scale:1.03;translate:0 -10px;box-shadow:0 4px 8px rgba(0,0,0,.2),0 32px 64px rgba(0,0,0,.32),0 64px 128px rgba(0,0,0,.25)}
+  .js .sl .ico:hover{scale:1.1;translate:0 -6px;filter:brightness(1.06);box-shadow:0 0 0 4px var(--e),0 0 0 6px var(--d),0 20px 40px rgba(0,0,0,.35)}
+}
+
+/* v5b: acabamentos da revisão */
+.js .on [data-a]{will-change:auto}
+@media (orientation:landscape){
+  .feed .posts{gap:26px}
+}
+@media (hover:hover) and (pointer:fine) and (orientation:landscape){
+  .js .sl .cl:hover,.js .sl .lg:hover,.js .sl .tp:hover,.js .sl .capa9:hover,.js .sl .posts img:hover,.js .sl .car:hover,.js .sl .sts img:hover,.js .sl .fx:hover{
+    scale:1.08;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 6px color-mix(in srgb,var(--d) 28%,transparent),0 6px 12px rgba(0,0,0,.12),0 32px 64px rgba(0,0,0,.26),0 64px 128px rgba(0,0,0,.2)}
+  .js .sl .fx:hover{scale:1.1}
+}
+@media (orientation:portrait){
+  .capa .cl-a{top:auto;bottom:0}
+  .capa .colagem{margin-bottom:28px}
+  .cel{box-shadow:0 6px 14px rgba(0,0,0,.16),0 20px 40px rgba(0,0,0,.14)}
+}
 </style>
 </head>
 <body>
@@ -296,6 +366,7 @@ h2{font-size:88px;margin-top:24px}
   </div>
   <img class="capa-logo" data-a="sobe" style="--i:6" src="a/02.png" alt="Avenidas Mais Ativas Jardins">
   <div class="colagem"><img class="cl cl-a" data-a="voa" style="--i:3" src="a/04.webp" alt=""><img class="cl cl-b" data-a="voa" style="--i:2" src="a/05.webp" alt=""><img class="cl cl-c" data-a="voa" style="--i:4" src="a/06.webp" alt=""></div>
+  <img class="ass" data-a="sobe" style="--i:7" src="a/01.png" alt="Boss Connect">
   <button class="dica" data-ir="1" aria-label="Próxima página"><span>Deslize</span><i></i></button>
 </div></section>
 <section class="sl marca" id="p2" aria-label="Página 2 de 6"><div class="palco">
@@ -324,9 +395,8 @@ h2{font-size:88px;margin-top:24px}
       <div class="tela">
         <div class="ilha"></div>
         <div class="topo"><b>maisativasjardins</b></div>
-        <div class="hd"><div class="av"><img src="a/03.png" alt=""></div><div class="st"><span></span><span></span><span></span></div></div>
-        <div class="bio"><b>Avenidas Mais Ativas Jardins</b><span class="ln"></span><span class="ln curta"></span></div>
-        <div class="bts"><span></span><span></span></div>
+        <div class="hd"><div class="av"><img src="a/03.png" alt=""></div><div class="nm"><b>Avenidas Mais Ativas Jardins</b></div></div>
+        <div class="bts"><span class="seg">Seguir</span><span>Mensagem</span></div>
         <div class="hls"><div class="hl"><img src="a/08.webp" alt=""><span>Quem somos</span></div><div class="hl"><img src="a/09.webp" alt=""><span>Estrutura</span></div><div class="hl"><img src="a/10.webp" alt=""><span>Localização</span></div><div class="hl"><img src="a/11.webp" alt=""><span>Apoiadores</span></div><div class="hl"><img src="a/12.webp" alt=""><span>Contato</span></div></div>
         <div class="abas"><span class="on"></span><span></span><span></span></div>
         <div class="grade"><img src="a/13.webp" alt=""><img src="a/14.webp" alt=""><img src="a/15.webp" alt=""><img src="a/16.webp" alt=""><img src="a/17.webp" alt=""><img src="a/18.webp" alt=""><img src="a/19.webp" alt=""><img src="a/20.webp" alt=""><img src="a/21.webp" alt=""></div>
@@ -346,7 +416,7 @@ h2{font-size:88px;margin-top:24px}
 <section class="sl stories escura" id="p6" aria-label="Página 6 de 6"><div class="palco">
   <header class="cab" data-a="sobe"><span class="num">06</span><span class="tag">Stories</span></header><h2 data-a="sobe" style="--i:1">Stories</h2>
   <div class="sts rola"><img data-a="sobe" style="--i:2" src="a/37.webp" alt=""><img data-a="sobe" style="--i:3" src="a/38.webp" alt=""><img data-a="sobe" style="--i:4" src="a/39.webp" alt=""><img data-a="sobe" style="--i:5" src="a/40.webp" alt=""><img data-a="sobe" style="--i:6" src="a/41.webp" alt=""></div><span class="arraste">Arraste para o lado</span>
-  <div class="fecho" data-a="sobe" style="--i:8"><span>Dúvidas ou ajustes? Fale com a gente no grupo.</span><img src="a/01.png" alt="Boss Connect"></div>
+  <div class="fecho" data-a="sobe" style="--i:8"><span>Dúvidas ou ajustes? Fale com a gente no grupo.</span><img src="a/01.png" alt="Boss Connect"></div>
 </div></section>
 </main>
 <script>(function () {
@@ -370,12 +440,26 @@ h2{font-size:88px;margin-top:24px}
       var x = 0, y = 0, e = mk;
       while (e && e !== pal) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
       li.style.top = (y + mk.offsetHeight / 2 - 20) + 'px';
-      li.style.width = (x - 128 - 16) + 'px';
+      li.style.width = (x + mk.offsetWidth * 1.6 - 128 - 2) + 'px';
     });
   }
-  function ajusta() { escala(); alinhar(); }
+  // números do celular desenhado: cada um na altura do que aponta (foto, destaques, feed)
+  function marcadores() {
+    [].forEach.call(document.querySelectorAll('.cel'), function (cel) {
+      var alvo = { m1: cel.querySelector('.av'), m2: cel.querySelector('.hls img'), m3: cel.querySelector('.grade img') };
+      Object.keys(alvo).forEach(function (k) {
+        var mk = cel.querySelector('.mk.' + k), a = alvo[k];
+        if (!mk || !a) return;
+        var y = 0, e = a;
+        while (e && e !== cel) { y += e.offsetTop; e = e.offsetParent; }
+        mk.style.top = (y + a.offsetHeight / 2 - mk.offsetHeight / 2) + 'px';
+      });
+    });
+  }
+  function ajusta() { escala(); marcadores(); alinhar(); }
   ajusta(); addEventListener('resize', ajusta);
-  if (document.fonts) document.fonts.ready.then(alinhar);
+  if (document.fonts) document.fonts.ready.then(ajusta);
+  addEventListener('load', ajusta);
 
   var atual = 0;
   function marca(i) {
